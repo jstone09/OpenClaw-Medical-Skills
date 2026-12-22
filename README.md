@@ -7,9 +7,9 @@
 [![GitHub Issues](https://img.shields.io/github/issues/FreedomIntelligence/OpenClaw-Medical-Skills?style=for-the-badge&logo=github)](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/issues)
 [![Skills Count](https://img.shields.io/badge/Skills-869-brightgreen?style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMiAxNWwtNS01IDEuNDEtMS40MUwxMCAxNC4xN2w3LjU5LTcuNTlMMTkgOGwtOSA5eiIvPjwvc3ZnPg==)](https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills/tree/main/skills)
 [![License](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-OpenClaw%20%7C%20NanoClaw-orange?style=for-the-badge)](https://github.com/openclaw/openclaw)
+[![Platform](https://img.shields.io/badge/Platform-OpenClaw%20%7C%20Grok%20%7C%20Grok%20Bot%20%7C%20Grok%20Build-orange?style=for-the-badge)](https://github.com/jstone09/OpenClaw-Medical-Skills)
 
-**The largest open-source medical AI skill library for OpenClaw.**
+**The largest open-source medical AI skill library for OpenClaw, Grok, Grok Bot, and Grok Build.**
 
 *869 curated skills · Clinical · Genomics · Drug Discovery · Bioinformatics · Medical Devices*
 
@@ -51,6 +51,7 @@ This collection aggregates skills from **12+ open-source skill repositories** sp
 
 - [OpenClaw](https://github.com/openclaw/openclaw) installed and running, **or** [NanoClaw](https://github.com/qwibitai/nanoclaw) as an alternative
 - Git (for cloning this repo)
+- For Grok surfaces: Grok Build, Grok Bot, or the Agent SDK project in `medical-research-agent/`
 
 ---
 
@@ -129,6 +130,56 @@ for skill in "${SKILLS[@]}"; do
   cp -r OpenClaw-Medical-Skills/skills/$skill ~/.openclaw/skills/
 done
 ```
+
+---
+
+### For Grok, Grok Bot, and Grok Build
+
+This repository now ships a medical research agent on top of the same 869 skills.
+
+| Surface | How the agent loads the skills |
+|---|---|
+| **Grok Build** | Open this repo. `AGENTS.md`, `.agents/skills/`, `.grok/skills/`, and the plugin manifests load the medical research agent. |
+| **Grok Bot** | Create a Bot, paste [`grokbot/MEDICAL_RESEARCH_BOT.md`](grokbot/MEDICAL_RESEARCH_BOT.md), and install this repository as a plugin so the Bot can read `skills/`. |
+| **Grok (Agent SDK)** | Use [`medical-research-agent/`](medical-research-agent/). It exposes PubMed, ClinicalTrials.gov, openFDA, ChEMBL, and Open Targets tools, and can load any vendored skill. |
+
+#### Grok Build
+
+```bash
+git clone https://github.com/jstone09/OpenClaw-Medical-Skills.git
+cd OpenClaw-Medical-Skills
+```
+
+Open the folder in Grok Build and ask a research question, for example:
+
+```
+Research current evidence and recruiting trials for myasthenia gravis.
+```
+
+To install the collection as a plugin, add this repository from Customize → Plugins, or copy it to `~/.cursor/plugins/local/openclaw-medical-skills`.
+
+#### Grok Bot
+
+1. Install this repository as a plugin, or keep a checkout the Bot can read.
+2. Create a Bot named Medical Research.
+3. Paste the job in [`grokbot/MEDICAL_RESEARCH_BOT.md`](grokbot/MEDICAL_RESEARCH_BOT.md) and ask the Bot to remember it.
+
+#### Grok Agent SDK
+
+```bash
+cd medical-research-agent
+npx --yes "@grok/agent-sdk@0.8.5" validate --dir .
+npx --yes "@grok/agent-sdk@0.8.5" tool call pubmed_search --dir . --input '{"query":"myasthenia gravis treatment","retmax":3}'
+npx --yes "@grok/agent-sdk@0.8.5" dev --dir .
+```
+
+Refresh the vendored skill copies after library changes:
+
+```bash
+python3 scripts/sync_grok_medical_agent.py
+```
+
+The hosted agent is research support. It does not diagnose or prescribe.
 
 ---
 
