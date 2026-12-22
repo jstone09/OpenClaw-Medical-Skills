@@ -1,0 +1,22 @@
+{
+  "name": "openclaw-medical-skills",
+  "version": "1.1.0",
+  "description": "Medical research agent and 869 biomedical skills for Grok, Grok Bot, and Grok Build.",
+  "author": {
+    "name": "OpenClaw Medical Skills"
+  },
+  "license": "MIT",
+  "keywords": [
+    "medical-research",
+    "pubmed",
+    "clinical-trials",
+    "drug-discovery",
+    "grok",
+    "grok-bot",
+    "grok-build"
+  ],
+  "skills": "./skills/",
+  "agents": "./agents/",
+  "rules": "./rules/",
+  "commands": "./commands/"
+}

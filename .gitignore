@@ -1,0 +1,9 @@
+# Agent SDK
+medical-research-agent/node_modules/
+medical-research-agent/.env
+medical-research-agent/.env.local
+medical-research-agent/.agent-serve
+medical-research-agent/memory
+
+# Local plugin test copies
+.cursor/plugins/local/

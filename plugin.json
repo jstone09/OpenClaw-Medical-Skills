@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "openclaw-medical-skills",
+  "description": "Medical research skills and agent for Grok, Grok Bot, and Grok Build.",
+  "version": "1.1.0",
+  "author": {
+    "name": "OpenClaw Medical Skills"
+  },
+  "license": "MIT"
+}
